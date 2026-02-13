@@ -4,14 +4,14 @@ import { useRef, useEffect, useState } from "react";
 import { useEditorStore } from "@/stores/editor.store";
 
 // UIs
-import Paper from "./Paper";
+import Paper from "../../components/Paper";
 import StickerItem from "./StickerItem";
 
 const MAX_TITLE = 40;
 const MAX_BODY = 1500;
 
 export default function EditorCanvas() {
-    
+
     const ref = useRef<HTMLDivElement>(null);
     const editorRef = useRef<HTMLDivElement>(null);
 

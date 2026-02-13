@@ -3,7 +3,7 @@ import { useEditorStore } from "@/stores/editor.store";
 
 // UIs
 import Header from "./Header";
-import BackgroundLayer from "./BackgroundLayer";
+import BackgroundLayer from "../../components/BackgroundLayer";
 import EditorCanvas from "./EditorCanvas";
 import Select from "./Select";
 import Preview from "./Preview/index";

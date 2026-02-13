@@ -1,5 +1,9 @@
 import { motion } from "framer-motion";
 
+// UIs
+import Paper from "@/components/Paper";
+
+
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const Renderer = ({ layout }: { layout: LetterLayout }) => {
@@ -13,7 +17,7 @@ const Renderer = ({ layout }: { layout: LetterLayout }) => {
                 animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                 transition={{ duration: 0.8, ease, }}>
 
-                <img src={layout.paper} className="absolute inset-0 w-full h-full object-cover" />
+                <Paper />
 
                 {layout.stickers.map((s: any) => (
                     <img key={s.id} src={s.assetUrl} draggable={false} className="absolute object-contain pointer-events-none select-none"

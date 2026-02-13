@@ -11,9 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as PreferencesRouteImport } from './routes/preferences'
-import { Route as LetterRouteImport } from './routes/letter'
 import { Route as ComposeRouteImport } from './routes/compose'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LetterLetterIdRouteImport } from './routes/letter.$letterId'
 
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
@@ -23,11 +23,6 @@ const SigninRoute = SigninRouteImport.update({
 const PreferencesRoute = PreferencesRouteImport.update({
   id: '/preferences',
   path: '/preferences',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LetterRoute = LetterRouteImport.update({
-  id: '/letter',
-  path: '/letter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComposeRoute = ComposeRouteImport.update({
@@ -40,43 +35,54 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LetterLetterIdRoute = LetterLetterIdRouteImport.update({
+  id: '/letter/$letterId',
+  path: '/letter/$letterId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/compose': typeof ComposeRoute
-  '/letter': typeof LetterRoute
   '/preferences': typeof PreferencesRoute
   '/signin': typeof SigninRoute
+  '/letter/$letterId': typeof LetterLetterIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/compose': typeof ComposeRoute
-  '/letter': typeof LetterRoute
   '/preferences': typeof PreferencesRoute
   '/signin': typeof SigninRoute
+  '/letter/$letterId': typeof LetterLetterIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/compose': typeof ComposeRoute
-  '/letter': typeof LetterRoute
   '/preferences': typeof PreferencesRoute
   '/signin': typeof SigninRoute
+  '/letter/$letterId': typeof LetterLetterIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/compose' | '/letter' | '/preferences' | '/signin'
+  fullPaths: '/' | '/compose' | '/preferences' | '/signin' | '/letter/$letterId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/compose' | '/letter' | '/preferences' | '/signin'
-  id: '__root__' | '/' | '/compose' | '/letter' | '/preferences' | '/signin'
+  to: '/' | '/compose' | '/preferences' | '/signin' | '/letter/$letterId'
+  id:
+    | '__root__'
+    | '/'
+    | '/compose'
+    | '/preferences'
+    | '/signin'
+    | '/letter/$letterId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComposeRoute: typeof ComposeRoute
-  LetterRoute: typeof LetterRoute
   PreferencesRoute: typeof PreferencesRoute
   SigninRoute: typeof SigninRoute
+  LetterLetterIdRoute: typeof LetterLetterIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -95,13 +101,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/letter': {
-      id: '/letter'
-      path: '/letter'
-      fullPath: '/letter'
-      preLoaderRoute: typeof LetterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/compose': {
       id: '/compose'
       path: '/compose'
@@ -116,15 +115,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/letter/$letterId': {
+      id: '/letter/$letterId'
+      path: '/letter/$letterId'
+      fullPath: '/letter/$letterId'
+      preLoaderRoute: typeof LetterLetterIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComposeRoute: ComposeRoute,
-  LetterRoute: LetterRoute,
   PreferencesRoute: PreferencesRoute,
   SigninRoute: SigninRoute,
+  LetterLetterIdRoute: LetterLetterIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
