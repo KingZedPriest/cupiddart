@@ -1,32 +1,47 @@
 const Index = () => {
     return (
-        <div className="relative flex justify-center items-center px-4 md:px-5 xl:px-6 min-h-screen overflow-hidden">
-
-            <div className="-top-40 -left-40 absolute bg-primary opacity-10 blur-3xl rounded-full size-125" />
-            <div className="-right-40 -bottom-40 absolute bg-accent opacity-10 blur-3xl rounded-full size-100" />
-
-            <div className="relative bg-card shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12 border border-border rounded-lg w-full max-w-2xl text-card-foreground text-center">
-                <div className="inline-block bg-secondary mb-6 px-4 py-1 rounded-full font-semibold text-[11px] text-secondary-foreground md:text-xs xl:text-sm">
-                    🚀 Coming Soon
-                </div>
-
-                <h1 className="mb-6 font-bold text-3xl md:text-4xl xl:text-5xl leading-tight">
-                    Something{" "}
-                    <span className="text-destructive">Great</span>{" "}
-                    is on the Way
-                </h1>
-
-                <p className="mx-auto max-w-xl text-muted-foreground text-sm md:text-base xl:text-lg leading-relaxed">
-                    We’re currently working on building an amazing experience.
-                    Stay tuned — we’ll be launching this feature very soon.
-                </p>
-
-                <div className="mt-12 text-[11px] text-faint-foreground md:text-xs xl:text-sm">
-                    © {new Date().getFullYear()} Cupiddart. All rights reserved.
-                </div>
+        <main className="relative min-h-dvh overflow-hidden">
+            {/* Ambient background */}
+            <div className="absolute inset-0 pointer-events-none">
+                <div className="-top-48 -left-48 absolute bg-destructive/15 blur-3xl rounded-full size-96" />
+                <div className="-right-52 -bottom-52 absolute bg-accent/15 blur-3xl rounded-full size-112" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(129,37,175,0.10),transparent_55%)]" />
             </div>
-        </div>
+
+            <div className="relative flex justify-center items-center mx-auto px-4 md:px-6 py-12 max-w-6xl min-h-dvh">
+                <section className="w-full max-w-2xl">
+                    {/* Header */}
+                    <div className="flex justify-center items-center mb-6">
+                        <span className="inline-flex items-center gap-2 bg-card shadow-sm px-3 py-1 border border-border rounded-full font-medium text-card-foreground text-xs">
+                            <span className="bg-destructive rounded-full size-2 animate-pulse" />
+                            Coming soon
+                        </span>
+                    </div>
+
+                    {/* Card */}
+                    <div className="bg-card/95 shadow-lg backdrop-blur p-4 sm:p-6 md:p-8 xl:p-10 border border-border rounded-xl text-card-foreground text-center">
+                        <h1 className="font-semibold text-2xl md:text-3xl xl:text-4xl tracking-tight">
+                            We’re building something{" "}
+                            <span className="text-destructive">worth the wait</span>.
+                        </h1>
+
+                        <p className="mx-auto mt-4 max-w-xl text-muted-foreground leading-relaxed">
+                            Cupiddart is preparing a new experience designed to be faster, cleaner,
+                            and more delightful. We’ll be live soon—thanks for your patience.
+                        </p>
+
+                        {/* Subtle divider */}
+                        <div className="mx-auto mt-8 bg-border w-24 h-px" />
+
+                        {/* Footer */}
+                        <p className="mt-8 text-faint-foreground text-xs">
+                            © {new Date().getFullYear()} Cupiddart. All rights reserved.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
     );
-}
+};
 
 export default Index;
