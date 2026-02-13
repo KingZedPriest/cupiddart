@@ -11,6 +11,7 @@ const MAX_TITLE = 40;
 const MAX_BODY = 1500;
 
 export default function EditorCanvas() {
+    
     const ref = useRef<HTMLDivElement>(null);
     const editorRef = useRef<HTMLDivElement>(null);
 

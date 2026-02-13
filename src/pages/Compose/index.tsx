@@ -6,10 +6,10 @@ import Header from "./Header";
 import BackgroundLayer from "./BackgroundLayer";
 import EditorCanvas from "./EditorCanvas";
 import Select from "./Select";
-import Preview from "./Preview";
+import Preview from "./Preview/index";
 
 const Index = () => {
-    
+
     const preview = useEditorStore((s) => s.layout.preview);
 
     return preview ? (

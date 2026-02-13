@@ -1,6 +1,7 @@
 import { nanoid } from "nanoid";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "react-fox-toast";
 
 // Stores and Constants
 import { useEditorStore } from "@/stores/editor.store";
@@ -11,26 +12,31 @@ import CloseBtn from "@/components/CloseBtn";
 
 const PREV_STICKERS = [STICKERS[2], STICKERS[6], STICKERS[5], STICKERS[4], STICKERS[0]];
 const OTHER_STICKERS = STICKERS.filter(sticker => !PREV_STICKERS.includes(sticker));
+const STICKER_LIMIT = import.meta.env.VITE_STICKER_LIMIT;
 
 const Element = ({ zIndex, onClose }: { zIndex: number, onClose: () => void }) => {
 
-    const { setPaper, addSticker } = useEditorStore();
+    const { setPaper, addSticker, layout } = useEditorStore();
     const [show, setShow] = useState<boolean>(false);
 
     // Functions
     const toggleShow = () => setShow((prev) => !prev);
 
     function handleAdd(sticker: (typeof STICKERS)[number]) {
-        addSticker({
-            id: nanoid(),
-            assetUrl: sticker.assetUrl,
-            x: 50 - sticker.defaultWidth / 2,
-            y: 50 - sticker.defaultHeight / 2,
-            width: sticker.defaultWidth,
-            height: sticker.defaultHeight,
-            rotation: 0,
-        });
-        onClose();
+        if (layout.stickers.length < STICKER_LIMIT) {
+            addSticker({
+                id: nanoid(),
+                assetUrl: sticker.assetUrl,
+                x: 50 - sticker.defaultWidth / 2,
+                y: 50 - sticker.defaultHeight / 2,
+                width: sticker.defaultWidth,
+                height: sticker.defaultHeight,
+                rotation: 0,
+            });
+            onClose();
+        } else {
+            toast.error("You've reached the maximum number of stickers allowed.");
+        }
     }
 
     return (
