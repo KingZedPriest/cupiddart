@@ -2,9 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { zodValidator } from '@tanstack/zod-adapter';
 import { z } from 'zod';
 
-// UIs
-import Preferences from "@/pages/Preferences";
 import ErrorState from '@/components/ErrorState';
+import Preferences from "@/pages/Preferences";
 
 const schema = z.object({
   page: z
@@ -18,6 +17,13 @@ const schema = z.object({
 
 
 export const Route = createFileRoute('/preferences')({
+  head: () => ({
+    meta: [
+      {
+        title: `Preferences | Cupiddart`,
+      },
+    ],
+  }),
   validateSearch: zodValidator(schema),
   errorComponent: ({ error }) => (
     <ErrorState message={error.message} />

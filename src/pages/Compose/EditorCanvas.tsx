@@ -1,9 +1,7 @@
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-// Stores
+
 import { useEditorStore } from "@/stores/editor.store";
-
-// UIs
 import Paper from "../../components/Paper";
 import StickerItem from "./StickerItem";
 
@@ -22,6 +20,7 @@ export default function EditorCanvas() {
     const [canvasReady, setCanvasReady] = useState<boolean>(false);
 
     // Initialize contentEditable once
+    // biome-ignore lint/correctness/useExhaustiveDependencies: <>
     useEffect(() => {
         if (editorRef.current && editorRef.current.innerText !== layout.body) {
             editorRef.current.innerText = layout.body;
@@ -112,8 +111,12 @@ export default function EditorCanvas() {
                         placeholder="Message Title"
                     />
 
+                    {/** biome-ignore lint/a11y/useSemanticElements: <> */}
                     <div
                         ref={editorRef}
+                        role="textbox"
+                        tabIndex={0}
+                        aria-multiline="true"
                         contentEditable
                         suppressContentEditableWarning
                         className="p-4 focus:border focus:border-primary rounded-sm outline-none w-full h-140 overflow-y-auto break-normal whitespace-pre-wrap hide-scrollbar editor-body"

@@ -1,10 +1,8 @@
-import { useEffect } from "react";
-import confetti from "canvas-confetti";
-import { toast } from "react-fox-toast";
 import { Link } from "@tanstack/react-router";
-
-// Icons
+import confetti from "canvas-confetti";
 import { ArrowRight } from "iconsax-reactjs";
+import { useEffect } from "react";
+import { toast } from "react-fox-toast";
 
 const buttonBaseClass =
     "flex items-center gap-x-2 px-4 py-2.5 border border-[#E8E8E8] rounded-4xl duration-200 cursor-pointer";
@@ -62,7 +60,7 @@ const Success = () => {
             </p>
 
             <div className="flex items-center gap-x-5 my-4 md:mb-0 font-semibold text-[11px] md:text-xs xl:text-sm">
-                <button onClick={() => toast.info("Coming Soon !!!")}
+                <button type="button" onClick={() => toast.info("Coming Soon !!!")}
                     className="flex items-center gap-x-2 bg-destructive hover:bg-inherit px-4 py-2.5 hover:border hover:border-destructive rounded-4xl text-white hover:text-destructive duration-200 cursor-pointer">
                     Create Password
                     <ArrowRight className="size-4" />

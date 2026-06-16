@@ -29,7 +29,7 @@ const Header = () => {
                         <Eye className="size-4" variant="Bold" />
                     </button>
                     <Link to="/signin">
-                        <button className="flex items-center gap-x-2 bg-destructive hover:bg-white px-3 py-2 border border-destructive rounded-full text-white hover:text-destructive duration-200 cursor-pointer">
+                        <button className="flex items-center gap-x-2 bg-destructive hover:bg-white px-3 py-2 border border-destructive rounded-full text-white hover:text-destructive duration-200 cursor-pointer shrink-0">
                             Sign In
                             <LoginCurve className="size-4" />
                         </button>
@@ -54,7 +54,7 @@ const Header = () => {
                     <div className="bg-[#E5E7E3] w-0.5" />
                     <div className="p-1">
                         <Link to="/signin">
-                            <button className="flex items-center gap-x-2 bg-destructive hover:bg-white px-3 py-2 border border-destructive rounded-full text-white hover:text-destructive duration-200 cursor-pointer">
+                            <button className="flex items-center gap-x-2 bg-destructive hover:bg-white px-3 py-2 border border-destructive rounded-full text-white hover:text-destructive duration-200 cursor-pointer shrink-0">
                                 Sign In
                                 <LoginCurve className="size-4" />
                             </button>

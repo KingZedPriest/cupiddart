@@ -1,14 +1,12 @@
+/** biome-ignore-all lint/a11y/useKeyWithClickEvents: <> */
+import { AnimatePresence, motion } from "framer-motion";
 import { nanoid } from "nanoid";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "react-fox-toast";
 
-// Stores and Constants
-import { useEditorStore } from "@/stores/editor.store";
-import { FRAMES, PAPERS, STICKERS } from "@/constants/editing";
-
-// UIs
 import CloseBtn from "@/components/CloseBtn";
+import { FRAMES, PAPERS, STICKERS } from "@/constants/editing";
+import { useEditorStore } from "@/stores/editor.store";
 
 const PREV_STICKERS = [STICKERS[2], STICKERS[6], STICKERS[5], STICKERS[4], STICKERS[0]];
 const OTHER_STICKERS = STICKERS.filter(sticker => !PREV_STICKERS.includes(sticker));
@@ -51,7 +49,7 @@ const Element = ({ zIndex, onClose }: { zIndex: number, onClose: () => void }) =
                         <p className="font-medium text-[8px] md:text-[9px] xl:text-[10px] text-accent-foreground/40">Paper (5)</p>
                         <div className="gap-8 grid grid-cols-5 mt-2">
                             {PAPERS.map((paper, index) => (
-                                <img onClick={() => setPaper(paper)} key={`paper_${index}`} src={paper} alt={`paper-${index}`} className="border border-[#E5E7E3] w-10 md:w-12 xl:w-14 h-12 md:h-14 xl:h-16 cursor-pointer" />
+                                <img onClick={() => setPaper(paper)} key={`paper_${paper}`} src={paper} alt={`paper-${index}`} className="border border-[#E5E7E3] w-10 md:w-12 xl:w-14 h-12 md:h-14 xl:h-16 cursor-pointer" />
                             ))}
                         </div>
                     </section>
@@ -60,7 +58,7 @@ const Element = ({ zIndex, onClose }: { zIndex: number, onClose: () => void }) =
                         <p className="font-medium text-[8px] md:text-[9px] xl:text-[10px] text-accent-foreground/40">Image Frame (5) <span className="text-destructive">Coming Soon</span></p>
                         <div className="gap-8 grid grid-cols-5 mt-2">
                             {FRAMES.map((frame, index) => (
-                                <img key={`frame_${index}`} src={frame} alt={`frame-${index}`} className={`${index === 4 ? "bg-destructive shadow-md border border-[#E5E7E3]" : ""} w-10 md:w-12 xl:w-14 h-12 md:h-14 xl:h-16 cursor-not-allowed`} />
+                                <img key={`frame_${frame}`} src={frame} alt={`frame-${frame}`} className={`${index === 4 ? "bg-destructive shadow-md border border-[#E5E7E3]" : ""} w-10 md:w-12 xl:w-14 h-12 md:h-14 xl:h-16 cursor-not-allowed`} />
                             ))}
                         </div>
                     </section>
@@ -68,16 +66,16 @@ const Element = ({ zIndex, onClose }: { zIndex: number, onClose: () => void }) =
                     <section className="mt-6 md:mt-7 xl:mt-8">
                         <div className="flex justify-between items-center">
                             <p className="font-medium text-[8px] md:text-[9px] xl:text-[10px] text-accent-foreground/40">Stickers (18)</p>
-                            <p onClick={toggleShow} className="font-medium text-[8px] text-destructive md:text-[9px] xl:text-[10px] cursor-pointer">
+                            <button type='button' onClick={toggleShow} className="font-medium text-[8px] text-destructive md:text-[9px] xl:text-[10px] cursor-pointer">
                                 {show ? "Close" : "See all"}
-                            </p>
+                            </button>
                         </div>
                         <div className="gap-8 grid grid-cols-5 mt-2">
                             {PREV_STICKERS.map((sticker, index) => (
-                                <img onClick={() => handleAdd(sticker)} key={`prev_sticker_${index}`} src={sticker.assetUrl} className="size-12 cursor-pointer" alt={`sticker-${index}`} />
+                                <img onClick={() => handleAdd(sticker)} key={`prev_sticker_${sticker.id}`} src={sticker.assetUrl} className="size-12 cursor-pointer" alt={`sticker-${index}`} />
                             ))}
                             {show && OTHER_STICKERS.map((sticker, index) => (
-                                <img onClick={() => handleAdd(sticker)} key={`sticker_${index}`} src={sticker.assetUrl} className="size-12 cursor-pointer" alt={`sticker-${index}`} />
+                                <img onClick={() => handleAdd(sticker)} key={`sticker_${sticker.id}`} src={sticker.assetUrl} className="size-12 cursor-pointer" alt={`sticker-${index}`} />
                             ))}
                         </div>
                     </section>

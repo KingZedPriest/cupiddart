@@ -1,18 +1,13 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-
-// Stores
-import { useEditorStore } from "@/stores/editor.store";
-
-// UIs
-import Tag from "@/components/Tag";
-import Element from "./Elements/Element";
-import BackgroundSelector from "./BackgroundSelector";
-import Font from "./Elements/Font";
-
-// Icons
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ElementPlus, Text } from "iconsax-reactjs";
+import { useState } from "react";
+
+import Tag from "@/components/Tag";
+import { useEditorStore } from "@/stores/editor.store";
+import BackgroundSelector from "./BackgroundSelector";
+import Element from "./Elements/Element";
+import Font from "./Elements/Font";
 
 const Select = () => {
 
@@ -28,17 +23,17 @@ const Select = () => {
         <>
             <main className="bottom-4 left-1/2 fixed flex justify-between gap-x-3 bg-white drop-shadow-lg mx-auto rounded-4xl w-fit -translate-x-1/2">
                 <div className="flex items-center gap-x-2 p-1">
-                    <div onClick={() => toggleOption("bg")} className={`bg-[#8125AF] relative rounded-full size-8 cursor-pointer border ${options === "bg" ? "border-destructive" : "border-[#E5E7E3]"}`}>
+                    <button type="button" onClick={() => toggleOption("bg")} className={`bg-[#8125AF] relative rounded-full size-8 cursor-pointer border ${options === "bg" ? "border-destructive" : "border-[#E5E7E3]"}`}>
                         {options === "bg" && <Tag text="Background Themes" />}
-                    </div>
-                    <div onClick={() => toggleOption("elements")} className={`size-8 hover:text-destructive duration-200 relative border rounded-full grid place-content-center cursor-pointer ${options === "elements" ? "border-destructive" : "border-[#E5E7E3]"}`}>
+                    </button>
+                    <button type="button" onClick={() => toggleOption("elements")} className={`size-8 hover:text-destructive duration-200 relative border rounded-full grid place-content-center cursor-pointer ${options === "elements" ? "border-destructive" : "border-[#E5E7E3]"}`}>
                         <ElementPlus className="size-5" />
                         {options === "elements" && <Tag text="Elements" />}
-                    </div>
-                    <div onClick={() => toggleOption("text")} className={`grid size-8 relative border hover:text-destructive duration-200 rounded-full place-content-center cursor-pointer ${options === "text" ? "border-destructive" : "border-[#E5E7E3]"}`}>
+                    </button>
+                    <button type="button" onClick={() => toggleOption("text")} className={`grid size-8 relative border hover:text-destructive duration-200 rounded-full place-content-center cursor-pointer ${options === "text" ? "border-destructive" : "border-[#E5E7E3]"}`}>
                         <Text className="size-5" />
                         {options === "text" && <Tag text="Text Style" />}
-                    </div>
+                    </button>
                 </div>
                 <div className="bg-[#E5E7E3] w-0.5"></div>
 

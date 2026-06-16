@@ -7,6 +7,7 @@ import { useEditorStore } from "@/stores/editor.store";
 
 // Icons
 import { RotateRight, Trash, Maximize4 } from "iconsax-reactjs";
+import { toast } from "react-fox-toast";
 
 type Props = {
     sticker: Sticker;
@@ -69,7 +70,7 @@ export default function StickerItem({ sticker, parentRef }: Props) {
                             <Maximize4 className="size-4" />
                         </button>
 
-                        <button onClick={() => removeSticker(sticker.id)} className="-right-3 -bottom-3 absolute flex justify-center items-center bg-black hover:bg-destructive p-1 rounded-full text-white duration-200 cursor-pointer">
+                        <button onClick={() => toast.info("I was clicked")} className="-right-3 -bottom-3 absolute flex justify-center items-center bg-black hover:bg-destructive p-1 rounded-full text-white duration-200 cursor-pointer">
                             <Trash className="size-4" />
                         </button>
                     </>

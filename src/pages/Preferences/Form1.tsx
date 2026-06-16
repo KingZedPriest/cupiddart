@@ -1,17 +1,12 @@
-import { useRouter, useNavigate } from "@tanstack/react-router";
-import { Route } from "@/routes/preferences";
+import { useNavigate, useRouter } from "@tanstack/react-router";
+import { ArrowLeft, InfoCircle, Send2, Trash } from "iconsax-reactjs";
 import { toast } from "react-fox-toast";
 
-// Stores
+import CloseBtn from "@/components/CloseBtn";
+import { Route } from "@/routes/preferences";
 import { useEditorStore } from "@/stores/editor.store";
 
-// UIs
-import CloseBtn from "@/components/CloseBtn";
-
-// Icons
-import { ArrowLeft, InfoCircle, Send2, Trash } from "iconsax-reactjs";
-
-const inputClass = "px-1.5 py-2.5 border border-black/8 focus:border-destructive rounded-2xl outline-0 w-full placeholder:font-medium placeholder:text-[#B0B5B5] placeholder:text-[11px] md:placeholder:text-xs xl:placeholder:text-sm";
+const inputClass = "p-2.5 border border-black/8 focus:border-destructive rounded-2xl outline-0 w-full placeholder:font-medium placeholder:text-[#B0B5B5] placeholder:text-[11px] md:placeholder:text-xs xl:placeholder:text-sm";
 
 const buttonBaseClass = "flex items-center gap-x-2 px-4 py-2.5 border border-[#E8E8E8] rounded-4xl duration-200 cursor-pointer";
 
@@ -77,7 +72,7 @@ const Form1 = () => {
     };
 
     return (
-        <main className="relative bg-white p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
+        <main className="relative bg-white p-8 md:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
 
             <CloseBtn onClose={() => router.history.back()} title="Cancel" />
 
@@ -98,32 +93,32 @@ const Form1 = () => {
             </section>
 
             <section className="space-y-5 mt-12">
-                <InputField id="recipientEmail" label="Who's the lucky person?" type="email" value={preferences.recipientEmail}
+                <InputField id={`recipientEmail`} label="Who's the lucky person?" type="email" value={preferences.recipientEmail}
                     placeholder="Their@gmail.com" onChange={(value) => updatePreference({ recipientEmail: value })} />
 
-                <InputField id="name" label="Your Name" value={preferences.name} placeholder="What they know you as"
+                <InputField id={`name`} label="Your Name" value={preferences.name} placeholder="What they know you as"
                     onChange={(value) => updatePreference({ name: value })} />
 
-                <InputField id="hint" label="A Hint About You" optional value={preferences.hint ?? ""} placeholder="We met at the coffee shop..."
+                <InputField id={`hint`} label="A Hint About You" optional value={preferences.hint ?? ""} placeholder="We met at the coffee shop..."
                     infoText="Give them a clue to guess who you are" onChange={(value) => updatePreference({ hint: value })} />
 
-                <InputField id="email" label="Your Email" type="email" value={preferences.email} placeholder="your@email.com"
+                <InputField id={`email`} label="Your Email" type="email" value={preferences.email} placeholder="your@email.com"
                     infoText="We'll notify you if they reply. Never shared without your consent." onChange={(value) => updatePreference({ email: value })} />
             </section>
 
             <section className="flex justify-between items-center mt-14 mb-8 font-semibold text-[11px] md:text-xs xl:text-sm">
-                <button onClick={() => goBack(1)} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
+                <button type="button" onClick={() => goBack(1)} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
                     <ArrowLeft className="size-4" />
                     Back
                 </button>
 
                 <div className="flex gap-x-2 ml-auto">
-                    <button onClick={clear} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
+                    <button type="button" onClick={clear} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
                         Clear All
                         <Trash className="size-4" />
                     </button>
 
-                    <button className="flex items-center gap-x-2 bg-destructive hover:bg-inherit px-4 py-2.5 hover:border hover:border-destructive rounded-4xl text-white hover:text-destructive duration-200 cursor-pointer">
+                    <button type="button" className="flex items-center gap-x-2 bg-destructive hover:bg-inherit px-4 py-2.5 hover:border hover:border-destructive rounded-4xl text-white hover:text-destructive duration-200 cursor-pointer">
                         Send
                         <Send2 className="size-4" />
                     </button>

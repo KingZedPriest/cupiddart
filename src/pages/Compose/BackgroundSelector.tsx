@@ -1,11 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 
-// Stores and Constants
-import { useEditorStore } from "@/stores/editor.store";
-import { ANIMATED, COLOURS, STATIC } from "@/constants/editing";
-
-// UIs
 import CloseBtn from "@/components/CloseBtn";
+import { ANIMATED, COLOURS, STATIC } from "@/constants/editing";
+import { useEditorStore } from "@/stores/editor.store";
 
 export default function BackgroundSelector({ zIndex, onClose }: { zIndex: number, onClose: () => void }) {
 
@@ -23,8 +20,8 @@ export default function BackgroundSelector({ zIndex, onClose }: { zIndex: number
                     <section className="mt-6 md:mt-7 xl:mt-8">
                         <p className="font-medium text-[8px] md:text-[9px] xl:text-[10px] text-accent-foreground/40">Colour</p>
                         <div className="gap-3 sm:gap-5 grid grid-cols-5 mt-2">
-                            {COLOURS.map((colour, index) => (
-                                <div key={`colour_${index}`} style={{ backgroundColor: colour }} className={`w-full h-10 cursor-pointer rounded-2xl`} onClick={() => setBackground({ type: "color", value: colour })}></div>
+                            {COLOURS.map((colour) => (
+                                <button type="button" key={`colour_${colour}`} style={{ backgroundColor: colour }} className={`w-full h-10 cursor-pointer rounded-2xl`} onClick={() => setBackground({ type: "color", value: colour })}></button>
                             ))}
                         </div>
                     </section>
@@ -32,8 +29,10 @@ export default function BackgroundSelector({ zIndex, onClose }: { zIndex: number
                     <section className="mt-6 md:mt-7 xl:mt-8">
                         <p className="font-medium text-[8px] md:text-[9px] xl:text-[10px] text-accent-foreground/40">Static</p>
                         <div className="gap-3 sm:gap-5 grid grid-cols-5 mt-2">
-                            {STATIC.map((image, index) => (
-                                <img key={`image_${index}`} src={image} alt={`image-${index}`} className={`w-full h-10 cursor-pointer rounded-2xl`} onClick={() => setBackground({ type: "image", assetUrl: image })} />
+                            {STATIC.map((image) => (
+                                <button key={image} type="button" className="p-0 border-0 rounded-2xl w-full h-10 overflow-hidden cursor-pointer" onClick={() => setBackground({ type: "image", assetUrl: image })}>
+                                    <img src={image} alt="Background option" className="w-full h-full object-cover" />
+                                </button>
                             ))}
                         </div>
                     </section>
@@ -41,8 +40,10 @@ export default function BackgroundSelector({ zIndex, onClose }: { zIndex: number
                     <section className="mt-6 md:mt-7 xl:mt-8">
                         <p className="font-medium text-[8px] md:text-[9px] xl:text-[10px] text-accent-foreground/40">Animated</p>
                         <div className="gap-3 sm:gap-5 grid grid-cols-5 mt-2">
-                            {ANIMATED.map((video, index) => (
-                                <img key={`video_${index}`} src={video.preview} alt={`video-${index}`} className={`w-full h-10 cursor-pointer rounded-2xl`} onClick={() => setBackground({ type: "video", assetUrl: video.video, loop: true })} />
+                            {ANIMATED.map((video) => (
+                                <button key={video.video} type="button" className="p-0 border-0 rounded-2xl w-full h-10 overflow-hidden cursor-pointer" onClick={() => setBackground({ type: "video", assetUrl: video.video, loop: true })}>
+                                    <img src={video.preview} alt="Animated background option" className="w-full h-full object-cover" />
+                                </button>
                             ))}
                         </div>
                     </section>

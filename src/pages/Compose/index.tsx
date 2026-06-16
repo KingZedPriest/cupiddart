@@ -1,12 +1,9 @@
-// Stores
 import { useEditorStore } from "@/stores/editor.store";
-
-// UIs
-import Header from "./Header";
 import BackgroundLayer from "../../components/BackgroundLayer";
 import EditorCanvas from "./EditorCanvas";
-import Select from "./Select";
+import Header from "./Header";
 import Preview from "./Preview/index";
+import Select from "./Select";
 
 const Index = () => {
 

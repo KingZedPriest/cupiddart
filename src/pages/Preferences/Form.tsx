@@ -1,17 +1,11 @@
-import { useRouter } from "@tanstack/react-router";
-import { useNavigate } from "@tanstack/react-router";
-import { Route } from "@/routes/preferences";
+import { useNavigate, useRouter } from "@tanstack/react-router";
+import { ArrowRight } from "iconsax-reactjs";
 import { toast } from "react-fox-toast";
 
-// Stores
-import { useEditorStore } from "@/stores/editor.store";
-
-// UIs
-import SchedulePicker from "./DateTime";
 import CloseBtn from "@/components/CloseBtn";
-
-// Icons
-import { ArrowRight } from "iconsax-reactjs";
+import { Route } from "@/routes/preferences";
+import { useEditorStore } from "@/stores/editor.store";
+import SchedulePicker from "./DateTime";
 
 const REVEAL_OPTIONS = [
     { heading: "Reveal Immediately", subheading: "They’ll see your name right away", option: "now" },
@@ -49,7 +43,7 @@ const Form = () => {
     }
 
     return (
-        <main className="relative bg-white p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
+        <main className="relative bg-white p-8 md:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
 
             <CloseBtn onClose={() => router.history.back()} title="Cancel" />
 
@@ -68,7 +62,7 @@ const Form = () => {
             <section className="mt-12">
                 <p className="font-bold text-[11px] text-black md:text-xs">When should they know who you are?</p>
                 {REVEAL_OPTIONS.map((option, index) => (
-                    <div key={`reveal-${option.option}-${index}`} onClick={() => updatePreference({ reveal: option.option as "now" | "later" | "never" })} className={`flex items-center gap-x-2 mt-2 px-2 py-3 border ${preferences.reveal === option.option ? "border-destructive" : "border-black/8"}  rounded-xl cursor-pointer`}>
+                    <button type='button' key={`reveal-${option.option}-${index}`} onClick={() => updatePreference({ reveal: option.option as "now" | "later" | "never" })} className={`flex items-center w-full text-left gap-x-2 mt-2 px-2 py-3 border ${preferences.reveal === option.option ? "border-destructive" : "border-black/8"}  rounded-xl cursor-pointer`}>
                         <div className={`${preferences.reveal === option.option ? "bg-[#B00053]" : "bg-[#E5E7E3]"} place-content-center grid  rounded-[50%] size-6`}>
                             <div className={`${preferences.reveal === option.option ? "bg-[#DB2863]" : "bg-inherit"} size-3 rounded-[50%]`} />
                         </div>
@@ -76,14 +70,14 @@ const Form = () => {
                             <p className="text-[11px] text-black md:text-xs">{option.heading}</p>
                             <p className="text-[9px] text-muted-foreground md:text-[10px]">{option.subheading}</p>
                         </div>
-                    </div>
+                    </button>
                 ))}
             </section>
 
             <section className="mt-8">
                 <p className="font-bold text-[11px] text-black md:text-xs">When should we send it?</p>
                 {SEND_OPTIONS.map((option, index) => (
-                    <div key={`send-${option.option}-${index}`} onClick={() => updatePreference({ send: option.option as "now" | "later" })} className={`flex items-center gap-x-2 mt-2 px-2 py-3 border ${preferences.send === option.option ? "border-destructive" : "border-black/8"}  rounded-xl cursor-pointer`}>
+                    <button type="button" key={`send-${option.option}-${index}`} onClick={() => updatePreference({ send: option.option as "now" | "later" })} className={`flex items-center gap-x-2 mt-2 px-2 py-3 w-full text-left border ${preferences.send === option.option ? "border-destructive" : "border-black/8"}  rounded-xl cursor-pointer`}>
                         <div className={`${preferences.send === option.option ? "bg-[#B00053]" : "bg-[#E5E7E3]"} place-content-center grid  rounded-[50%] size-6`}>
                             <div className={`${preferences.send === option.option ? "bg-[#DB2863]" : "bg-inherit"} size-3 rounded-[50%]`} />
                         </div>
@@ -91,12 +85,12 @@ const Form = () => {
                             <p className="text-[11px] text-black md:text-xs">{option.heading}</p>
                             <p className="text-[9px] text-muted-foreground md:text-[10px]">{option.subheading}</p>
                         </div>
-                    </div>
+                    </button>
                 ))}
                 {preferences.send === "later" &&
                     <SchedulePicker />
                 }
-                <button onClick={() => setPage(2)} className="flex items-center gap-x-2 bg-destructive hover:bg-inherit mt-14 mb-8 ml-auto px-4 py-2.5 hover:border hover:border-destructive rounded-4xl font-semibold text-[11px] text-white hover:text-destructive md:text-xs xl:text-sm duration-200 cursor-pointer">
+                <button type="button" onClick={() => setPage(2)} className="flex items-center gap-x-2 bg-destructive hover:bg-inherit mt-14 mb-8 ml-auto px-4 py-2.5 hover:border hover:border-destructive rounded-4xl font-semibold text-[11px] text-white hover:text-destructive md:text-xs xl:text-sm duration-200 cursor-pointer">
                     Continue
                     <ArrowRight className="size-4" />
                 </button>

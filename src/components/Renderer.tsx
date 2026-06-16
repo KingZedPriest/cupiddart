@@ -19,8 +19,9 @@ const Renderer = ({ layout }: { layout: LetterLayout }) => {
 
                 <Paper />
 
+                {/** biome-ignore lint/suspicious/noExplicitAny: <> */}
                 {layout.stickers.map((s: any) => (
-                    <img key={s.id} src={s.assetUrl} draggable={false} className="absolute object-contain pointer-events-none select-none"
+                    <img key={s.id} src={s.assetUrl} alt="" draggable={false} className="absolute object-contain pointer-events-none select-none"
                         style={{
                             left: `${s.x}%`,
                             top: `${s.y}%`,
@@ -49,8 +50,8 @@ const Renderer = ({ layout }: { layout: LetterLayout }) => {
                             className="px-4 py-2 h-140 overflow-y-auto text-sm md:text-base xl:text-lg hide-scrollbar"
                             style={{
                                 fontFamily: font.fontFamily, fontSize: font.size,
-                                textAlign: font.horizontalAlign, whiteSpace: "pre-wrap",
-                                display: "flex", alignItems: font.verticalAlign,
+                                whiteSpace: "pre-wrap", display: "flex", alignItems: font.verticalAlign,
+                                textAlign: font.horizontalAlign, justifyContent: font.horizontalAlign
                             }}>
                             {layout.body}
                         </motion.div>

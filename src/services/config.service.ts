@@ -1,11 +1,11 @@
 import axios, { type AxiosInstance } from "axios";
 
 //Libs, Enums
-import { getToken, getAdminToken } from "@/lib/token";
+import { getAdminToken, getEmailToken, getToken } from "@/lib/token";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
-export const getAxiosAuthInstance = (type: 'user' | 'admin' = 'user'): AxiosInstance => {
+export const getAxiosAuthInstance = (type: 'user' | 'admin' | 'email' = 'user'): AxiosInstance => {
     const instance = axios.create({
         baseURL: BASE_URL,
     });
@@ -13,7 +13,7 @@ export const getAxiosAuthInstance = (type: 'user' | 'admin' = 'user'): AxiosInst
     // Attach the correct token
     instance.interceptors.request.use(
         async (config) => {
-            const token = type === 'admin' ? getAdminToken() : getToken();
+            const token = type === 'admin' ? getAdminToken() : type === "email" ? getEmailToken() : getToken();
             if (token) {
                 config.headers.Authorization = `Bearer ${token}`;
             }

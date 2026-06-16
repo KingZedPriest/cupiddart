@@ -1,10 +1,9 @@
+// Icon
+import { ArrowDown2, Calendar1, Timer1 } from "iconsax-reactjs";
 import { useRef } from "react";
 
 // Store
 import { useEditorStore } from "@/stores/editor.store";
-
-// Icon
-import { ArrowDown2, Calendar1, Timer1 } from "iconsax-reactjs";
 
 const SchedulePicker = () => {
 

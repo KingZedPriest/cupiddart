@@ -1,11 +1,10 @@
+// Icons
+import { Add, AlignBottom, AlignHorizontally, AlignLeft, AlignRight, AlignTop, AlignVertically, ArrowDown2, Minus, } from "iconsax-reactjs";
 import { useState } from "react";
 
 // Constants and Stores
 import { FONTS } from "@/constants/fonts";
 import { useEditorStore } from "@/stores/editor.store";
-
-// Icons
-import { ArrowDown2, Add, Minus, AlignLeft, AlignTop, AlignRight, AlignHorizontally, AlignBottom, AlignVertically, } from "iconsax-reactjs";
 
 type OpenOption = "font" | "size" | "horizontal" | "vertical" | null;
 
@@ -23,7 +22,7 @@ const SmFont = () => {
     return (
         <main className="flex items-center gap-x-2 h-full">
             {/* Font selector */}
-            <button onClick={() => toggleOpen("font")} style={{ fontFamily: currentFont.fontFamily }}
+            <button type="button" onClick={() => toggleOpen("font")} style={{ fontFamily: currentFont.fontFamily }}
                 className={`flex items-center gap-x-2 px-2 py-1 border rounded-4xl cursor-pointer duration-200 ${open === "font"
                     ? "border-destructive" : "border-[#E5E7E3] hover:text-destructive"}`}>
                 {currentFont.label}
@@ -32,11 +31,11 @@ const SmFont = () => {
                 {open === "font" && (
                     <section className="bottom-14 left-[27%] absolute space-y-2 bg-white p-2 rounded-xl min-w-32 text-left">
                         {FONTS.map((font) => (
-                            <p key={font.id} onClick={() => updateFont(font)} style={{ fontFamily: font.fontFamily }}
+                            <button type="button" key={font.id} onClick={() => updateFont(font)} style={{ fontFamily: font.fontFamily }}
                                 className={`px-2 py-1 rounded-lg outline-none hover:bg-[#F0F0F0] ${font.fontFamily === currentFont.fontFamily
                                     ? "border border-destructive text-destructive" : ""}`}>
                                 {font.label}
-                            </p>
+                            </button>
                         ))}
                     </section>
                 )}
@@ -44,19 +43,19 @@ const SmFont = () => {
 
             {/* Font size */}
             <div className={`flex items-center gap-x-2 px-2 py-1 border rounded-4xl ${open === "size" ? "border-destructive" : "border-[#E5E7E3]"}`}>
-                <button onClick={() => updateFont({ size: currentFont.size - 1 })} className="hover:text-destructive duration-200 cursor-pointer">
+                <button type="button" onClick={() => updateFont({ size: currentFont.size - 1 })} className="hover:text-destructive duration-200 cursor-pointer">
                     <Minus className="size-5" />
                 </button>
 
                 <p>{currentFont.size}</p>
 
-                <button onClick={() => updateFont({ size: currentFont.size + 1 })} className="hover:text-destructive duration-200 cursor-pointer" >
+                <button type="button" onClick={() => updateFont({ size: currentFont.size + 1 })} className="hover:text-destructive duration-200 cursor-pointer" >
                     <Add className="size-5" />
                 </button>
             </div>
 
             {/* Horizontal alignment */}
-            <div onClick={() => toggleOpen("horizontal")} className={`grid place-content-center size-8 border rounded-full cursor-pointer duration-200 ${open === "horizontal"
+            <button type="button" onClick={() => toggleOpen("horizontal")} className={`grid place-content-center size-8 border rounded-full cursor-pointer duration-200 ${open === "horizontal"
                 ? "border-destructive" : "border-[#E5E7E3] hover:text-destructive"}`}>
                 {currentFont.horizontalAlign === "center" ?
                     <AlignHorizontally className="size-5" /> : currentFont.horizontalAlign === "right" ?
@@ -77,10 +76,10 @@ const SmFont = () => {
                         </AlignButton>
                     </section>
                 )}
-            </div>
+            </button>
 
             {/* Vertical alignment */}
-            <div onClick={() => toggleOpen("vertical")} className={`grid place-content-center size-8 border rounded-full cursor-pointer duration-200 ${open === "vertical"
+            <button type="button" onClick={() => toggleOpen("vertical")} className={`grid place-content-center size-8 border rounded-full cursor-pointer duration-200 ${open === "vertical"
                 ? "border-destructive" : "border-[#E5E7E3] hover:text-destructive"}`}>
                 {currentFont.verticalAlign === "center" ?
                     <AlignVertically className="size-5" /> : currentFont.verticalAlign === "flex-end" ?
@@ -101,7 +100,7 @@ const SmFont = () => {
                         </AlignButton>
                     </section>
                 )}
-            </div>
+            </button>
         </main>
     );
 };
@@ -109,7 +108,7 @@ const SmFont = () => {
 export default SmFont;
 
 const AlignButton = ({ highlight, onClick, children }: { highlight: boolean, onClick: () => void; children: React.ReactNode }) => (
-    <div onClick={onClick} className={`place-content-center grid ${highlight ? "border-destructive text-destructive" : "border-[#E5E7E3] hover:border-destructive hover:text-destructive"} border rounded-full size-8 duration-200 cursor-pointer`}>
+    <button type="button" onClick={onClick} className={`place-content-center grid ${highlight ? "border-destructive text-destructive" : "border-[#E5E7E3] hover:border-destructive hover:text-destructive"} border rounded-full size-8 duration-200 cursor-pointer`}>
         {children}
-    </div>
+    </button>
 );
