@@ -1,12 +1,21 @@
-//Configs and Types
-import { axiosUnauthInstance, getAxiosAuthInstance } from './config.service';
+import { getAxiosInstance } from './config.service';
 
-const axiosUser = getAxiosAuthInstance();
-const axiosAdmin = getAxiosAuthInstance('admin');
+const axiosInstance = getAxiosInstance();
 
+// Send a Letter
+export const sendLetterFn = async (data: LetterLayout) => {
+    const response = await axiosInstance.post("letter/send", data);
+    return response.data;
+}
 
-// Send a User
-// export const createUserFn = async (data: UserCreation) => {
-//     const response = await axiosUnauthInstance.post("users/create", data);
-//     return response.data;
-// }
+// Resend OTP
+export const resendOTPFn = async (jti: string) => {
+    const response = await axiosInstance.post(`letter/resend/${jti}`);
+    return response.data;
+}
+
+// Verify OTP
+export const verifyOTPFn = async (data: { jti: string, code: string }) => {
+    const response = await axiosInstance.post(`letter/verify`, data);
+    return response.data;
+}

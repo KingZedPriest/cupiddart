@@ -2,10 +2,13 @@ import { useNavigate, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "iconsax-reactjs";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { useEffect, useState } from "react";
+import { toast } from "react-fox-toast";
 
 import CloseBtn from "@/components/CloseBtn";
 import { InputOTP, InputOTPSlot } from "@/components/ui/input-otp";
+import { getEmailToken, setEmailTokens } from "@/lib/token";
 import { Route } from "@/routes/preferences";
+import { useResendOTP, useVerifyOTP } from "@/services/mutations.service";
 import { useEditorStore } from "@/stores/editor.store";
 import Success from "./Success";
 
@@ -32,17 +35,12 @@ const Form2 = () => {
         return () => clearInterval(interval);
     }, [timer]);
 
-    //Functions
+    // Functions
     const formatTime = (seconds: number) => {
         const m = Math.floor(seconds / 60);
         const s = seconds % 60;
         return `${m}:${s < 10 ? "0" : ""}${s}`;
     };
-
-    const reset = () => {
-        setCanResend(false);
-        setTimer(180);
-    }
 
     const goBack = (page: number) => {
         navigate({
@@ -53,11 +51,57 @@ const Form2 = () => {
         });
     };
 
+    const resend = useResendOTP()
+    const resendOTP = () => {
+
+        const token = getEmailToken();
+        if (!token) {
+            toast.error("Token not found. Please resend the letter to receive a new token.");
+            return goBack(2);
+        }
+
+        resend.mutate(token, {
+            onSuccess: (response) => {
+                toast.success(response.message || "OTP sent again. Use the latest code to verify.");
+                setEmailTokens(response.jti);
+            },
+            // biome-ignore lint/suspicious/noExplicitAny: <>
+            onError: (error: any) => {
+                const message = error?.response?.data?.message || "OTP resend failed. Please check your network and try again.";
+                toast.error(message);
+            },
+        });
+    }
+
+    const verify = useVerifyOTP();
+    const verifyOTP = () => {
+
+        const token = getEmailToken();
+        if (!token) {
+            toast.error("Token not found. Please resend the letter to receive a new token.");
+            return goBack(2);
+        }
+
+        const payload = { jti: token, code: value };
+
+        verify.mutate(payload, {
+            onSuccess: (response) => {
+                toast.success(response.message || "OTP verified — verification complete.");
+                setIsSuccess(true);
+            },
+            // biome-ignore lint/suspicious/noExplicitAny: <>
+            onError: (error: any) => {
+                const message = error?.response?.data?.message || "Invalid OTP. Enter the correct code or request a new one.";
+                toast.error(message);
+            },
+        });
+    }
+
     return (
         <>
-            {isSuccess ?
+            {isSuccess ? (
                 <Success />
-                :
+            ) : (
                 <main className="relative bg-white p-8 md:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
 
                     <CloseBtn onClose={() => router.history.back()} title="Cancel" />
@@ -80,22 +124,22 @@ const Form2 = () => {
                     </div>
                     <div className="flex gap-x-2 text-[11px] text-muted-foreground md:text-xs xl:text-sm">
                         Didn’t receive the code?
-                        <button type="button" disabled={timer > 0 || canResend === false} className="outline-0 focus:ring-0 font-semibold text-destructive hover:text-primary duration-200 cursor-pointer">
+                        <button type="button" onClick={resendOTP} disabled={timer > 0 || canResend === false} className="outline-0 focus:ring-0 font-semibold text-destructive hover:text-primary duration-200 cursor-pointer">
                             {canResend ? "Resend" : `You can resend in ${formatTime(timer)}`}
                         </button>
                     </div>
                     <div className="flex justify-between mt-14 mb-4 md:mb-0 font-semibold text-[11px] md:text-xs xl:text-sm">
-                        <button type="button" onClick={() => goBack(1)} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
+                        <button type="button" onClick={() => goBack(2)} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
                             <ArrowLeft className="size-4" />
                             Back
                         </button>
-                        <button type="button" className="flex items-center gap-x-2 bg-destructive hover:bg-inherit px-4 py-2.5 hover:border hover:border-destructive rounded-4xl text-white hover:text-destructive duration-200 cursor-pointer">
+                        <button onClick={verifyOTP} type="button" className="flex items-center gap-x-2 bg-destructive hover:bg-inherit px-4 py-2.5 hover:border hover:border-destructive rounded-4xl text-white hover:text-destructive duration-200 cursor-pointer">
                             Verify and Send
                             <ArrowRight className="size-4" />
                         </button>
                     </div>
                 </main>
-            }
+            )}
         </>
 
     );
