@@ -1,4 +1,4 @@
-import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "iconsax-reactjs";
 import { toast } from "react-fox-toast";
 
@@ -20,7 +20,6 @@ const SEND_OPTIONS = [
 
 const Form = () => {
 
-    const router = useRouter();
     const { layout, updatePreference } = useEditorStore();
     const preferences = layout.preferences;
 
@@ -45,7 +44,7 @@ const Form = () => {
     return (
         <main className="relative bg-white p-8 md:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
 
-            <CloseBtn onClose={() => router.history.back()} title="Cancel" />
+            <CloseBtn onClose={() => navigate({ to: "/compose" })} title="Cancel" />
 
             <section className="flex justify-between">
                 <div>

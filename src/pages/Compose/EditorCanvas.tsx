@@ -78,6 +78,7 @@ export default function EditorCanvas() {
 
         selection.removeAllRanges();
         selection.addRange(range);
+        setBody(textToInsert);
     };
 
     // Handle Input

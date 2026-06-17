@@ -1,4 +1,4 @@
-import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, InfoCircle, Send2, Trash } from "iconsax-reactjs";
 import { Loader2 } from "lucide-react";
 import { toast } from "react-fox-toast";
@@ -49,7 +49,6 @@ const InputField = ({ id, label, value, type = "text", placeholder, optional, in
 
 const Form1 = () => {
 
-    const router = useRouter();
     const navigate = useNavigate({ from: Route.fullPath });
     const { layout, updatePreference } = useEditorStore();
 
@@ -98,6 +97,7 @@ const Form1 = () => {
         }
         newLetter.mutate(layout, {
             onSuccess: (response) => {
+                console.log("The response", response)
                 toast.success(response.message || "Sending Letter — Please verify the OTP to finalize.");
                 setEmailTokens(response.jti);
                 setPage(3);
@@ -116,7 +116,7 @@ const Form1 = () => {
     return (
         <main className="relative bg-white p-8 md:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
 
-            <CloseBtn onClose={() => router.history.back()} title="Cancel" />
+            <CloseBtn onClose={() => goBack(1)} title="Cancel" />
 
             <section className="flex justify-between">
                 <div>

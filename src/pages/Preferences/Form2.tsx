@@ -1,4 +1,4 @@
-import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "iconsax-reactjs";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { useEffect, useState } from "react";
@@ -17,7 +17,6 @@ const buttonBaseClass =
 
 const Form2 = () => {
 
-    const router = useRouter();
     const [value, setValue] = useState("");
     const [timer, setTimer] = useState<number>(180);
     const navigate = useNavigate({ from: Route.fullPath });
@@ -104,7 +103,7 @@ const Form2 = () => {
             ) : (
                 <main className="relative bg-white p-8 md:p-10 xl:p-12 rounded-4xl w-full max-w-136.5 max-h-174">
 
-                    <CloseBtn onClose={() => router.history.back()} title="Cancel" />
+                    <CloseBtn onClose={() => goBack(2)} title="Cancel" />
 
                     <img src="/verify.svg" alt="Envelope" />
 
