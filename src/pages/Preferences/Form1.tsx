@@ -150,26 +150,26 @@ const Form1 = () => {
 
             <section className="flex justify-between items-center mt-14 mb-8 font-semibold text-[11px] md:text-xs xl:text-sm">
                 <button type="button" onClick={() => goBack(1)} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
-                    <ArrowLeft className="size-4" />
+                    <ArrowLeft className="size-3 md:size-3.5 xl:size-4" />
                     Back
                 </button>
 
                 <div className="flex gap-x-2 ml-auto">
                     <button type="button" onClick={clear} className={`${buttonBaseClass} hover:border-destructive hover:text-destructive`}>
                         Clear All
-                        <Trash className="size-4" />
+                        <Trash className="size-3 md:size-3.5 xl:size-4" />
                     </button>
 
                     <button onClick={handleSend || btnDisabled} type="button" className="flex items-center gap-x-2 bg-destructive hover:bg-inherit px-4 py-2.5 hover:border hover:border-destructive rounded-4xl text-white hover:text-destructive duration-200 cursor-pointer">
                         {newLetter.isPending ?
                             <>
                                 Sending...
-                                <Loader2 />
+                                <Loader2 className="size-3 md:size-3.5 xl:size-4" />
                             </>
                             :
                             <>
                                 Send
-                                <Send2 className="size-4" />
+                                <Send2 className="size-3 md:size-3.5 xl:size-4" />
                             </>
                         }
                     </button>
