@@ -51,32 +51,35 @@ export default function EditorCanvas() {
 	const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
 		e.preventDefault();
 
-		const pasteText = e.clipboardData.getData("text");
 		const el = e.currentTarget;
-
-		const existingText = el.innerText;
-		const remaining = MAX_BODY - existingText.length;
-
-		if (remaining <= 0) return;
-
-		const textToInsert = pasteText.slice(0, remaining);
-
 		const selection = window.getSelection();
+
 		if (!selection || selection.rangeCount === 0) return;
 
 		const range = selection.getRangeAt(0);
+
+		// Make sure the selection is inside this editor.
+		if (!el.contains(range.commonAncestorContainer)) return;
+
+		const selectedLength = range.toString().length;
+		const remaining = MAX_BODY - (el.innerText.length - selectedLength);
+		if (remaining <= 0) return;
+
+		const textToInsert = e.clipboardData
+			.getData("text/plain")
+			.slice(0, remaining);
 
 		range.deleteContents();
 
 		const textNode = document.createTextNode(textToInsert);
 		range.insertNode(textNode);
-
 		range.setStartAfter(textNode);
-		range.setEndAfter(textNode);
+		range.collapse(true);
 
 		selection.removeAllRanges();
 		selection.addRange(range);
-		setBody(textToInsert);
+
+		setBody(el.innerText.slice(0, MAX_BODY));
 	};
 
 	// Handle Input
@@ -94,14 +97,14 @@ export default function EditorCanvas() {
 	};
 
 	return (
-		<main className="flex flex-col items-center justify-center h-[90vh]">
+		<main className="flex flex-col items-center justify-center w-full h-full min-h-0 px-2 py-1">
 			<div
 				ref={ref}
-				className="relative bg-white border border-[#E5E7E3] w-full max-w-114.75 h-162.5"
+				className="relative bg-white rounded-sm border border-[#E5E7E3] w-full max-w-114.75 aspect-459/650 max-h-full flex flex-col overflow-hidden"
 			>
 				<Paper />
 
-				<section className="relative p-4 md:p-5 xl:p-6">
+				<section className="relative flex flex-col flex-1 min-h-0 p-3 sm:p-4 md:p-5 xl:p-6">
 					<input
 						maxLength={MAX_TITLE}
 						value={layout.title}
@@ -111,7 +114,7 @@ export default function EditorCanvas() {
 							textAlign: font.horizontalAlign,
 						}}
 						onChange={(e) => setTitle(e.target.value)}
-						className="px-4 py-2 focus:border focus:border-primary rounded-md outline-0 w-full placeholder:font-semibold placeholder:text-[#DDDDDD] text-base placeholder:text-base md:text-lg md:placeholder:text-lg xl:text-xl xl:placeholder:text-xl"
+						className="shrink-0 px-2 sm:px-4 py-1.5 sm:py-2 focus:border focus:border-primary rounded-md outline-0 w-full placeholder:font-semibold placeholder:text-[#DDDDDD] text-sm sm:text-base placeholder:text-sm sm:placeholder:text-base md:text-lg md:placeholder:text-lg xl:text-xl xl:placeholder:text-xl"
 						placeholder="Message Title"
 					/>
 
@@ -123,7 +126,7 @@ export default function EditorCanvas() {
 						aria-multiline="true"
 						contentEditable
 						suppressContentEditableWarning
-						className="p-4 focus:border focus:border-primary rounded-sm outline-none w-full h-140 overflow-y-auto break-normal whitespace-pre-wrap hide-scrollbar editor-body"
+						className="flex-1 min-h-0 p-2 sm:p-4 focus:border focus:border-primary rounded-sm outline-none w-full overflow-y-auto break-normal whitespace-pre-wrap hide-scrollbar editor-body"
 						style={{
 							fontFamily: font.fontFamily,
 							fontSize: font.size,
@@ -147,7 +150,7 @@ export default function EditorCanvas() {
 					))}
 			</div>
 
-			<p className="relative mt-4 mb-20 font-medium text-[#4F4F4F] text-[10px] md:text-[11px] xl:text-xs text-center">
+			<p className="relative shrink-0 mt-1.5 font-medium text-[#4F4F4F] text-[10px] md:text-[11px] xl:text-xs text-center">
 				Word Count: {layout.body.length}/{MAX_BODY}
 			</p>
 		</main>

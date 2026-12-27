@@ -62,7 +62,7 @@ const Form2 = () => {
         resend.mutate(token, {
             onSuccess: (response) => {
                 toast.success(response.message || "OTP sent again. Use the latest code to verify.");
-                setEmailTokens(response.jti);
+                setEmailTokens(response.data);
             },
             // biome-ignore lint/suspicious/noExplicitAny: <>
             onError: (error: any) => {

@@ -97,9 +97,8 @@ const Form1 = () => {
         }
         newLetter.mutate(layout, {
             onSuccess: (response) => {
-                console.log("The response", response)
                 toast.success(response.message || "Sending Letter — Please verify the OTP to finalize.");
-                setEmailTokens(response.jti);
+                setEmailTokens(response.data);
                 setPage(3);
             },
             // biome-ignore lint/suspicious/noExplicitAny: <>
