@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as PreferencesRouteImport } from './routes/preferences'
+import { Route as PasswordRouteImport } from './routes/password'
 import { Route as ComposeRouteImport } from './routes/compose'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LetterLetterIdRouteImport } from './routes/letter.$letterId'
@@ -23,6 +24,11 @@ const SigninRoute = SigninRouteImport.update({
 const PreferencesRoute = PreferencesRouteImport.update({
   id: '/preferences',
   path: '/preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasswordRoute = PasswordRouteImport.update({
+  id: '/password',
+  path: '/password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComposeRoute = ComposeRouteImport.update({
@@ -44,6 +50,7 @@ const LetterLetterIdRoute = LetterLetterIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/compose': typeof ComposeRoute
+  '/password': typeof PasswordRoute
   '/preferences': typeof PreferencesRoute
   '/signin': typeof SigninRoute
   '/letter/$letterId': typeof LetterLetterIdRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/compose': typeof ComposeRoute
+  '/password': typeof PasswordRoute
   '/preferences': typeof PreferencesRoute
   '/signin': typeof SigninRoute
   '/letter/$letterId': typeof LetterLetterIdRoute
@@ -59,19 +67,33 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/compose': typeof ComposeRoute
+  '/password': typeof PasswordRoute
   '/preferences': typeof PreferencesRoute
   '/signin': typeof SigninRoute
   '/letter/$letterId': typeof LetterLetterIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/compose' | '/preferences' | '/signin' | '/letter/$letterId'
+  fullPaths:
+    | '/'
+    | '/compose'
+    | '/password'
+    | '/preferences'
+    | '/signin'
+    | '/letter/$letterId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/compose' | '/preferences' | '/signin' | '/letter/$letterId'
+  to:
+    | '/'
+    | '/compose'
+    | '/password'
+    | '/preferences'
+    | '/signin'
+    | '/letter/$letterId'
   id:
     | '__root__'
     | '/'
     | '/compose'
+    | '/password'
     | '/preferences'
     | '/signin'
     | '/letter/$letterId'
@@ -80,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComposeRoute: typeof ComposeRoute
+  PasswordRoute: typeof PasswordRoute
   PreferencesRoute: typeof PreferencesRoute
   SigninRoute: typeof SigninRoute
   LetterLetterIdRoute: typeof LetterLetterIdRoute
@@ -99,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/preferences'
       fullPath: '/preferences'
       preLoaderRoute: typeof PreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/password': {
+      id: '/password'
+      path: '/password'
+      fullPath: '/password'
+      preLoaderRoute: typeof PasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compose': {
@@ -128,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComposeRoute: ComposeRoute,
+  PasswordRoute: PasswordRoute,
   PreferencesRoute: PreferencesRoute,
   SigninRoute: SigninRoute,
   LetterLetterIdRoute: LetterLetterIdRoute,
