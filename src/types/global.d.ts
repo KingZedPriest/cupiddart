@@ -40,16 +40,18 @@ declare type Font = {
 
 // Preferences
 declare type Preferences = {
-  reveal: "now" | "later" | "never";
-  send: "now" | "later";
-  date?: string;
-  time?: string;
-  timezone?: string;
-  recipientEmail: string;
-  name: string;
-  hint?: string;
-  email: string;
-}
+		reveal: "now" | "later" | "never";
+		send: "now" | "later";
+		deliveryChannel: "email" | "sms";
+		date?: string;
+		time?: string;
+		timezone?: string;
+		recipientEmail?: string;
+		recipientPhone?: string;
+		name: string;
+		hint?: string;
+		email: string;
+	};
 
 // Letter Layout
 declare type LetterLayout = {
