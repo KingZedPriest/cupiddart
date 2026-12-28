@@ -107,6 +107,7 @@ const InputField = ({
 	</div>
 );
 
+// Normalise Phone
 const normalizePhone = (value: string): string | null => {
 	const input = value.trim();
 
@@ -119,12 +120,13 @@ const normalizePhone = (value: string): string | null => {
 	return phone.number;
 };
 
+// Get Phone Error
 const getPhoneError = (value: string): string | undefined => {
 	const trimmed = value.trim();
 	if (!trimmed) return undefined;
 
 	if (!trimmed.startsWith("+")) {
-		return "Phone number must start with + and a country code (e.g. +234...).";
+		return "Phone number must start with + and a country code (e.g. +1...).";
 	}
 
 	const normalized = normalizePhone(trimmed);
@@ -135,6 +137,7 @@ const getPhoneError = (value: string): string | undefined => {
 	return undefined;
 };
 
+// Get Email Error
 const getEmailError = (value: string): string | undefined => {
 	const trimmed = value.trim();
 	if (!trimmed) return undefined;
@@ -421,7 +424,7 @@ const Form1 = () => {
 								label="Recipient's Phone Number"
 								type="tel"
 								value={recipientPhone}
-								placeholder="+234 801 234 5678"
+								placeholder="+1 555 123 4567"
 								infoText="Enter a valid mobile number with country code."
 								errorText={recipientPhoneError}
 								onChange={(value) =>
