@@ -8,6 +8,7 @@ import {
 	TickCircle,
 	Trash,
 } from "iconsax-reactjs";
+import parsePhoneNumberFromString from "libphonenumber-js/max";
 import { Loader } from "lucide-react";
 import { toast } from "react-fox-toast";
 
@@ -20,6 +21,9 @@ import { useEditorStore } from "@/stores/editor.store";
 const inputClass =
 	"p-2.5 border border-black/8 focus:border-destructive rounded-2xl outline-0 w-full placeholder:font-medium placeholder:text-[#B0B5B5] placeholder:text-[11px] md:placeholder:text-xs xl:placeholder:text-sm";
 
+const inputErrorClass =
+	"border-destructive/60 focus:border-destructive bg-destructive/[0.02]";
+
 const buttonBaseClass =
 	"flex items-center gap-x-2 px-4 py-2.5 border border-[#E8E8E8] rounded-4xl duration-200 cursor-pointer";
 
@@ -29,7 +33,7 @@ const MAX_SMS_PRICE = 300;
 const MAX_SMS_PRICE_USD = "0.20";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_REGEX = /^\+234[789][01]\d{8}$/;
+const PHONE_REGEX = /^\+[1-9]\d{1,14}$/;
 
 interface InputFieldProps {
 	id: string;
@@ -39,6 +43,7 @@ interface InputFieldProps {
 	placeholder: string;
 	optional?: boolean;
 	infoText?: string;
+	errorText?: string;
 	maxLength?: number;
 	onChange: (value: string) => void;
 }
@@ -51,6 +56,7 @@ const InputField = ({
 	placeholder,
 	optional,
 	infoText,
+	errorText,
 	maxLength,
 	onChange,
 }: InputFieldProps) => (
@@ -69,33 +75,75 @@ const InputField = ({
 			type={type}
 			value={value}
 			placeholder={placeholder}
+			aria-invalid={Boolean(errorText)}
 			onChange={(e) => onChange(e.target.value)}
-			className={inputClass}
+			className={`${inputClass} ${errorText ? inputErrorClass : ""}`}
 			maxLength={maxLength}
 		/>
 
-		{infoText && (
-			<div className="flex items-center gap-x-1 text-foreground/40">
+		{errorText ? (
+			<div role="alert" className="flex items-center gap-x-1 text-destructive">
 				<InfoCircle
 					className="size-3 shrink-0 md:size-3.5 xl:size-4"
 					variant="Bold"
 				/>
 				<p className="font-medium text-[8px] md:text-[9px] xl:text-[10px]">
-					{infoText}
+					{errorText}
 				</p>
 			</div>
+		) : (
+			infoText && (
+				<div className="flex items-center gap-x-1 text-foreground/40">
+					<InfoCircle
+						className="size-3 shrink-0 md:size-3.5 xl:size-4"
+						variant="Bold"
+					/>
+					<p className="font-medium text-[8px] md:text-[9px] xl:text-[10px]">
+						{infoText}
+					</p>
+				</div>
+			)
 		)}
 	</div>
 );
 
-const normalizePhone = (value: string) => {
-	const phone = value.trim().replace(/[\s()-]/g, "");
+const normalizePhone = (value: string): string | null => {
+	const input = value.trim();
 
-	if (phone.startsWith("+")) return phone;
-	if (phone.startsWith("234")) return `+${phone}`;
-	if (phone.startsWith("0")) return `+234${phone.slice(1)}`;
+	if (!input || !input.startsWith("+")) return null;
 
-	return phone;
+	const phone = parsePhoneNumberFromString(input);
+
+	if (!phone?.isValid()) return null;
+
+	return phone.number;
+};
+
+const getPhoneError = (value: string): string | undefined => {
+	const trimmed = value.trim();
+	if (!trimmed) return undefined;
+
+	if (!trimmed.startsWith("+")) {
+		return "Phone number must start with + and a country code (e.g. +234...).";
+	}
+
+	const normalized = normalizePhone(trimmed);
+	if (!normalized || !PHONE_REGEX.test(normalized)) {
+		return "Please enter a valid international phone number.";
+	}
+
+	return undefined;
+};
+
+const getEmailError = (value: string): string | undefined => {
+	const trimmed = value.trim();
+	if (!trimmed) return undefined;
+
+	if (!EMAIL_REGEX.test(trimmed)) {
+		return "Please enter a valid email address.";
+	}
+
+	return undefined;
 };
 
 const Form1 = () => {
@@ -172,9 +220,19 @@ const Form1 = () => {
 		});
 	};
 
+	const normalizedPhone = !isEmail ? normalizePhone(recipientPhone) : null;
+
+	const recipientEmailError = isEmail
+		? getEmailError(recipientEmail)
+		: undefined;
+	const recipientPhoneError = !isEmail
+		? getPhoneError(recipientPhone)
+		: undefined;
+	const senderEmailError = getEmailError(email);
+
 	const hasValidRecipient = isEmail
 		? EMAIL_REGEX.test(recipientEmail.trim())
-		: PHONE_REGEX.test(normalizePhone(recipientPhone));
+		: Boolean(normalizedPhone && PHONE_REGEX.test(normalizedPhone));
 
 	const canSend =
 		hasValidRecipient &&
@@ -190,12 +248,18 @@ const Form1 = () => {
 			return navigate({ to: "/compose" });
 		}
 
-		if (!hasValidRecipient) {
-			return toast.error(
-				isEmail
-					? "Please enter a valid recipient email."
-					: "Please enter a valid phone number.",
-			);
+		if (isEmail && !EMAIL_REGEX.test(recipientEmail.trim())) {
+			return toast.error("Please enter a valid recipient email.");
+		}
+
+		if (!isEmail) {
+			const trimmedPhone = recipientPhone.trim();
+			if (!trimmedPhone.startsWith("+")) {
+				return toast.error("Phone number must start with +");
+			}
+			if (!normalizedPhone || !PHONE_REGEX.test(normalizedPhone)) {
+				return toast.error("Invalid phone number");
+			}
 		}
 
 		if (!EMAIL_REGEX.test(email.trim()) || !name.trim()) {
@@ -211,7 +275,7 @@ const Form1 = () => {
 					email: email.trim(),
 					hint: hint.trim() || undefined,
 					recipientEmail: isEmail ? recipientEmail.trim() : undefined,
-					recipientPhone: !isEmail ? normalizePhone(recipientPhone) : undefined,
+					recipientPhone: !isEmail ? (normalizedPhone ?? undefined) : undefined,
 					date: preferences.date || undefined,
 					time: preferences.time || undefined,
 				},
@@ -343,6 +407,7 @@ const Form1 = () => {
 							value={recipientEmail}
 							placeholder="their@email.com"
 							infoText="Email delivery is completely free."
+							errorText={recipientEmailError}
 							onChange={(value) =>
 								updatePreference({
 									recipientEmail: value,
@@ -356,8 +421,9 @@ const Form1 = () => {
 								label="Recipient's Phone Number"
 								type="tel"
 								value={recipientPhone}
-								placeholder="+1 202-555-0100"
-								infoText="Enter a valid mobile number."
+								placeholder="+234 801 234 5678"
+								infoText="Enter a valid mobile number with country code."
+								errorText={recipientPhoneError}
 								onChange={(value) =>
 									updatePreference({
 										recipientPhone: value,
@@ -423,6 +489,7 @@ const Form1 = () => {
 					value={email}
 					placeholder="your@email.com"
 					infoText="We'll notify you if they reply. Never shared without your consent."
+					errorText={senderEmailError}
 					onChange={(value) => updatePreference({ email: value })}
 				/>
 			</section>
