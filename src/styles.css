@@ -108,11 +108,6 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -123,6 +118,17 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@layer component {
+  .unset {
+    @apply appearance-none border-0 bg-transparent p-0 m-0 outline-none shadow-none cursor-pointer;
+  }
+  .smallText {
+    @apply text-[11px] md:text-xs xl:text-sm;
+  }
+  .smallestText {
+      @apply text-[10px] md:text-[11px] xl:text-xs;
+  }
+}
 
 @layer base {
   body {

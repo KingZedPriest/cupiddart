@@ -55,6 +55,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<body>
 				{children}
 				<ToastContainer
+					toastTypeTheming={{
+						success: { style: {}, className: "smallText" },
+						error: { style: {}, className: "smallText" },
+						info: { style: {}, className: "smallText" },
+						custom: { style: {}, className: "smallText" },
+					}}
 					position="top-center"
 					isPausedOnHover={true}
 					duration={5000}
