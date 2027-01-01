@@ -88,10 +88,10 @@ const CreatePassword = ({ email }: { email: string }) => {
 							className="flex items-center gap-x-1 mt-1.5 text-destructive"
 						>
 							<InfoCircle
-								className="size-3 shrink-0 md:size-3.5"
+								className="size-3 shrink-0 md:size-3.5 xl:size-4"
 								variant="Bold"
 							/>
-							<p className="font-medium text-[10px] md:text-[11px]">
+							<p className="font-medium smallestText">
 								Password must be at least {MIN_PASSWORD_LENGTH} characters.
 							</p>
 						</div>
